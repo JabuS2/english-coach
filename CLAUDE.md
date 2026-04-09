@@ -88,3 +88,36 @@ Avançado:
 - Não inventar rotas além das listadas
 - Explicações do professor sempre em português puro
 - Não commitar arquivo .env com chaves reais
+
+## Variáveis de Ambiente
+- OPENROUTER_API_KEY: Chave da API do OpenRouter para acessar os modelos da Anthropic
+- Exemplo no .env.example: OPENROUTER_API_KEY=sua_chave_aqui
+- Nunca commit o arquivo .env com chaves reais (já ignorado pelo .gitignore)
+
+## Detalhes de Implementação do Professor
+- Modelo: anthropic/claude-3-haiku via OpenRouter (escolhido por eficiência de custo e bom desempenho)
+- Temperatura: 0.7 (equilíbrio entre criatividade e consistência nas respostas)
+- Max tokens: 500 por resposta (controle de custos enquanto permite explicações adequadas)
+- Sistema de mensagens: Usa histórico da conversa limitado às últimas 6 mensagens (3 trocas) para manter contexto
+
+## Fluxo de Correção Detalhado
+1. O professor retorna resposta no formato: "Resposta em inglês com **correções destacadas**|||Explicação em português"
+2. O frontend (chat.html) separa as duas partes usando o separador '|||'
+3. A parte em inglês é processada para destacar correções com `<span class="correction">` (vermelho suave)
+4. A parte em português é exibida em uma caixa amarelo suave abaixo da mensagem (`.explanation-box`)
+4. Se o formato não for seguido exatamente, todo o retorno é tratado como resposta em inglês sem explicação
+
+## Limitações Atuais do Produto
+- Histórico da conversa armazenado apenas na sessão Flask (limpo ao expirar sessão ou reiniciar servidor)
+- Não há persistência de dados entre sessões (não implementado banco de dados nesta versão)
+- Teste de nível usa validação client-side via JavaScript (não há verificação server-side das respostas)
+- Modelo fixo: Não há opção para o usuário escolher diferentes modelos de IA
+- Limite de rate: Dependente dos limites da OpenRouter para o modelo escolhido
+
+## Padronização de Commits
+- feat: para novas funcionalidades
+- fix: para correções de bugs
+- docs: para mudanças na documentação (como este atualização)
+- refactor: para reestruturação de código sem mudança de comportamento
+- test: para adição ou modificação de testes (quando aplicável)
+- Sempre usar branches separadas por feature antes de fazer merge para main
