@@ -4,51 +4,319 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>English Coach IA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        h1, h2 {
+            color: #1e3a8a;
+        }
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-top: 3rem;
+        }
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #555555;
+        }
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #1e3a8a, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.4rem;
+            color: #4b5563;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #2563EB;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+        .cta-button:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+        /* Como funciona */
+        .steps {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .step {
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+            padding: 1.5rem;
+        }
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #dbeafe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: #2563EB;
+        }
+        .step-number {
+            background-color: #2563EB;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .step h3 {
+            color: #2563EB;
+            margin-bottom: 0.5rem;
+        }
+        /* Benefícios */
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .benefit {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid #2563EB;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .benefit:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        .benefit h3 {
+            color: #2563EB;
+            margin-bottom: 0.8rem;
+        }
+        .benefit ul {
+            list-style-type: none;
+        }
+        .benefit li {
+            padding: 0.4rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        .benefit li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2563EB;
+            font-weight: bold;
+        }
+        /* Preço */
+        .pricing {
+            text-align: center;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+        .price {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #2563EB;
+            margin: 1rem 0;
+        }
+        .price-subtext {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+        .features-list {
+            text-align: left;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .features-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+        }
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+        .features-list li:before {
+            content: "✓";
+            color: #2563EB;
+            font-weight: bold;
+            margin-right: 0.8rem;
+        }
+        /* CTA final */
+        .final-cta {
+            text-align: center;
+            padding: 4rem 0;
+        }
+        .final-cta .cta-button {
+            font-size: 1.3rem;
+            padding: 1.2rem 3rem;
+        }
+        /* Responsivo */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            .step {
+                min-width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Hero -->
-    <section>
-        <h1>Aprenda inglês conversando com IA</h1>
-        <p>Domine o inglês com conversas personalizadas e feedback em tempo real</p>
-        <a href="/test" class="cta-button">Fazer teste grátis</a>
-    </section>
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <h1>Aprenda inglês conversando com IA</h1>
+            <p>Domine o inglês com conversas personalizadas e feedback em tempo real</p>
+            <a href="/test" class="cta-button">Fazer teste grátis</a>
+        </section>
 
-    <!-- Como funciona -->
-    <section>
-        <h2>Como funciona</h2>
-        <ol>
-            <li>Faça o teste de nível</li>
-            <li>Comece a conversar com seu professor de IA</li>
-            <li>Receba correções e explicações instantâneas</li>
-        </ol>
-    </section>
+        <!-- Como funciona -->
+        <section>
+            <h2>Como funciona</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Faça o teste de nível</h3>
+                    <p>Avalie seu inglês com 10 perguntas cuidadosamente selecionadas</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Converse com seu professor de IA</h3>
+                    <p>Conversas personalizadas conforme seu nível e objetivos</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Receba feedback instantâneo</h3>
+                    <p>Correções e explicações em tempo real para melhorar rápido</p>
+                </div>
+            </div>
+        </section>
 
-    <!-- Benefícios -->
-    <section>
-        <h2>Benefícios</h2>
-        <ul>
-            <li>Conversas adaptadas ao seu nível</li>
-            <li>Feedback imediato e explicações em português</li>
-            <li>Pratique a qualquer hora, em qualquer lugar</li>
-            <li>Melhore fluência e pronúncia naturalmente</li>
-        </ul>
-    </section>
+        <!-- Benefícios -->
+        <section>
+            <h2>Benefícios</h2>
+            <div class="benefits">
+                <div class="benefit">
+                    <h3>Personalizado para você</h3>
+                    <ul>
+                        <li>Conversas adaptadas ao seu nível atual</li>
+                        <li>Foco nos seus objetivos específicos</li>
+                        <li>Evolução no seu próprio ritmo</li>
+                    </ul>
+                </div>
+                <div class="benefit">
+                    <h3>Feedback imediato</h3>
+                    <ul>
+                        <li>Correções em tempo real</li>
+                        <li>Explicações claras em português</li>
+                        <li>Aprenda com seus erros</li>
+                    </ul>
+                </div>
+                <div class="benefit">
+                    <h3>Flexibilidade total</h3>
+                    <ul>
+                        <li>Estude quando e onde quiser</li>
+                        <li>Acesso 24/7 através de qualquer dispositivo</li>
+                        <li>Sem horários fixos ou compromissos</li>
+                    </ul>
+                </div>
+                <div class="benefit">
+                    <h3>Resultados comprovados</h3>
+                    <ul>
+                        <li>Melhore fluência e pronúncia</li>
+                        <li>Ganhe confiança para falar</li>
+                        <li>Avançe de nível consistentemente</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-    <!-- Preço -->
-    <section>
-        <h2>Preço</h2>
-        <p>R$47/mês</p>
-        <ul>
-            <li>Acesso ilimitado ao professor de IA</li>
-            <li>Teste de nível personalizado</li>
-            <li>Histórico de conversas salvo</li>
-            <li>Atualizações constantes de conteúdo</li>
-        </ul>
-    </section>
+        <!-- Preço -->
+        <section class="pricing">
+            <h2>Preço</h2>
+            <p class="price">R$47/mês</p>
+            <p class="price-subtext">Menos que R$1,60 por dia</p>
+            <ul class="features-list">
+                <li>Acesso ilimitado ao professor de IA</li>
+                <li>Teste de nível personalizado</li>
+                <li>Histórico de conversas salvo</li>
+                <li>Atualizações constantes de conteúdo</li>
+                <li>Suporte dedicado</li>
+                <li>Garantia de satisfação</li>
+            </ul>
+        </section>
 
-    <!-- CTA final -->
-    <section>
-        <a href="/test" class="cta-button">Começar agora</a>
-    </section>
+        <!-- CTA final -->
+        <section class="final-cta">
+            <a href="/test" class="cta-button">Começar agora - Primeiros 7 dias grátis</a>
+        </section>
+    </div>
 </body>
 </html>
